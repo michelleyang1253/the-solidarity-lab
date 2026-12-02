@@ -2,8 +2,6 @@
 title: Events
 layout: page
 permalink: /events.html
-# see _data/config-map.csv for display options
-# do not add content to this file
 ---
 
 <img src="{{ '/assets/img/TSL_event_page.jpg' | relative_url }}"
@@ -11,7 +9,6 @@ permalink: /events.html
     style="display: block; width: 100%; height: 100dvh; object-fit: cover; margin: 0; padding: 0;">
 
 <div style="font-family: 'DM Sans', sans-serif;">
-  <!-- Section 1 -->
   <div class="row align-items-start mx-0" style="background-color: #c8cae8; color: #000000; padding: 4.5rem 4.5rem; margin-top: -1rem">
     <div class="col-md-4 px-0 mb-4 mb-md-0">
       <h1 class="mb-0">Events</h1>
@@ -23,10 +20,8 @@ permalink: /events.html
       </p>
     </div>
   </div>
-<!-- Events Section -->
-<div style="background-color: #ffffff; color: #000000; padding: 4.5rem 4.5rem;">
 
-  <!-- Upcoming Events -->
+<div style="background-color: #ffffff; color: #000000; padding: 4.5rem 4.5rem;">
   <h2 class="mb-4" style="font-size: 1.75rem; font-weight: 400; color: #000000;">
     Upcoming Events
   </h2>
@@ -51,7 +46,6 @@ permalink: /events.html
     </div>
   </div>
 
-  <!-- Past Events -->
   <h2 class="mt-5 mb-4" style="font-size: 1.75rem; font-weight: 400; color: #000000;">
     Past Events
   </h2>

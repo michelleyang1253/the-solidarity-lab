@@ -11,7 +11,6 @@ permalink: /gallery.html
     style="display: block; width: 100%; height: 100dvh; object-fit: cover; margin: 0; padding: 0;">
 
 <div style="font-family: 'DM Sans', sans-serif;">
-  <!-- Section 1 -->
   <div class="row align-items-start mx-0" style="background-color:  #ffffff; padding: 4.5rem 4.5rem; margin-top: -1rem">
     <div class="col-md-4 px-0 mb-4 mb-md-0">
       <h1 class="mb-0">Gallery</h1>
