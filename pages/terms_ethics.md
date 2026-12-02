@@ -1,3 +1,8 @@
+---
+title: Terms and Ethics
+layout: default
+permalink: /terms_ethics.html
+---
 
 <div style="font-family: 'DM Sans', sans-serif;">
   <!-- Section 1 -->

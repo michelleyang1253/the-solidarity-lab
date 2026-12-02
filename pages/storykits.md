@@ -36,20 +36,20 @@ permalink: /storykits.html
     </div>
     <div class="col-md-8 px-0 ps-md-4" style="font-size: 1.05rem; line-height: 1.55;">
       <h3 class="mb-1" style="font-size: 1.5rem; font-weight: 400; color: #000000;">
-        Title
+        StoryKit 1
       </h3>
       <div class="mb-2" style="font-size: 0.95rem; color: #4a4e54;">
-        Semester, Year
+        Fall 2026
       </div>
       <div>
-        <a href="{{ '/objects/storykit_en.pdf' | relative_url }}"
+        <a href="{{ '/objects/storykit1_en.pdf' | relative_url }}"
            download
            style="font-size: 0.95rem; color: #4a4e54; text-decoration: underline;">
           Click here to download the StoryKit as a PDF in English.
         </a>
       </div>
       <div class="mt-1">
-        <a href="{{ '/objects/storykit_es.pdf' | relative_url }}"
+        <a href="{{ '/objects/storykit1_es.pdf' | relative_url }}"
            download
            style="font-size: 0.95rem; color: #4a4e54; text-decoration: underline;">
           Click here to download the StoryKit as a PDF in Spanish.
