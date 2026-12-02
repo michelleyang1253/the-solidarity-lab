@@ -5,7 +5,6 @@ permalink: /contact.html
 ---
 
 <div style="font-family: 'DM Sans', sans-serif;">
-  <!-- Section 1 -->
   <div class="row align-items-start mx-0" style="background-color: #c8cae8; color: #000000; padding: 4.5rem 4.5rem; margin-top: -1rem">
     <div class="col-md-4 px-0 mb-4 mb-md-0">
       <h1 class="mb-0">Contact</h1>
