@@ -35,7 +35,7 @@ function lunr_search () {
         var searchitem =
             '<li class="border-bottom mb-3">'+
             {% assign display = fields | where: 'display','true' %}{% for d in display %}{% if forloop.first %}
-            '<h4><a href="{{ "/items/" | relative_url }}' + store[ref].id + '">' + store[ref][{{ fields[0].field | jsonify }}]  + '</a></h4>' +
+            '<h4><a href="{{ "/gallery/" | relative_url }}' + store[ref].id + '">' + store[ref][{{ fields[0].field | jsonify }}]  + '</a></h4>' +
             '<p class="ms-3">';{% else %}
             if(store[ref][{{ d.field | jsonify }}]) { searchitem += store[ref][{{ d.field | jsonify }}] + '<br> '; }{% endif %}{% endfor %}
         searchitem += '</p></li>';

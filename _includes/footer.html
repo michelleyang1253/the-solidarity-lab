@@ -1,51 +1,87 @@
-<footer class="bg-black pt-4 mt-auto container-fluid">
+<footer class="bg-black text-white mt-auto container-fluid py-5" style="font-family: 'DM Sans', sans-serif;">
+  <div class="mx-auto" style="max-width: 1140px; padding-left: 2rem; padding-right: 2rem;">
 
-    <div class="row border-bottom border-white pb-4 mb-2">
+    <!-- Row 1: Logo + Title & Description -->
+    <div class="row align-items-start mb-5">
+      <div class="col-md-3 mb-4 mb-md-0">
+        <img src="{{ '/assets/img/TSL_hands.jpg' | relative_url }}" alt="The Solidarity Lab logo" class="img-fluid" style="max-width: 220px;">
+      </div>
+      <div class="col-md-9">
+        <h2 class="mb-3" style="font-size: 2.25rem; font-weight: 400;">The Solidarity Lab</h2>
+        <p class="mb-3" style="font-size: 1.05rem; line-height: 1.5; max-width: 65ch;">
+          The Solidarity Lab is a public humanities and community archiving initiative documenting migration, memory, and solidarity in Western Pennsylvania.
+        </p>
+        <p class="mb-0" style="font-size: 1.05rem; font-weight: 700; font-style: italic;">
+          *Versión completa en español próximamente.*
+        </p>
+      </div>
+    </div>
 
-        <div class="col-md-7 px-4 mt-3">
-
-            <h2 class="h4"><a href="{{ '/' | relative_url }}" class="text-white">{{ site.title }}</a></h2>
-            <p class="text-white"><small>{{ site.description }}</small></p>
-            <nav>
-                <ul id="footer-nav" class="nav nav-pills ">
-                    {%- assign navItems = site.data.config-nav | where_exp: 'item', 'item.dropdown_parent == nil' -%}
-                    {% for nav in navItems %}
-                    <li class="nav-item">
-                    {% if nav.stub %}
-                        <a class="nav-link text-light{% if page.url == nav.stub %} active{% endif %}" {% if page.url == nav.stub %}aria-current="page" {% endif %}href="{{ nav.stub | relative_url }}">{{ nav.display_name }}</a>
-                    {%- else -%}
-                    {% assign childStub = site.data.config-nav | where_exp: 'item', 'item.dropdown_parent == nav.display_name' | first %}
-                        <a class="nav-link text-light{% if page.url == childStub.stub %} active{% endif %}" {% if page.url == childStub.stub %}aria-current="page" {% endif %}href="{{ childStub.stub | relative_url }}">{{ nav.display_name }}</a>
-                    {% endif %}
-                    </li>
-                    {%- endfor -%}
-                </ul>
-            </nav>
-
-        </div>
-
-        <div class="col-md-5 mt-3 text-center">
-
-           {% if site.organization-logo-nav %}<p class="text-md-end">
-                <a href="{{ site.organization-link }}">
-                    <img id="footer-logo" class="img-fluid" src="{{ site.organization-logo-nav | relative_url }}" alt="{{ site.organization-name | escape }} home">
-                </a>
-            </p>
-            {% endif %}
-            <p class="text-white text-md-end" id="footer-credits">
-                <small><em>built with</em>
-                    <a href="https://collectionbuilder.github.io/" title="CollectionBuilder">
-                        <img src="{{ '/assets/img/collectionbuilder-logo.png' | relative_url }}" class="img-fluid" alt="CollectionBuilder" >
+    <!-- Row 2: Collaborators & Supporters -->
+    <div class="row mb-5">
+      <!-- Left: In collaboration with -->
+       <div class="col-md-6 mb-4 mb-md-0">
+        <h3 class="h6 mb-3" style="font-weight: 700;">In collaboration with</h3>
+            <div class="d-flex flex-wrap gap-4">
+                <div class="text-center" style="width: 120px;">
+                    <img src="{{ '/assets/img/TSL_AG_logo.png' | relative_url }}" alt="Arts Greenhouse" class="img-fluid mb-2" style="width: 120px; height: 120px; object-fit: cover;">
+                    <div>
+                    <a href="https://www.cmu.edu/dietrich/about/aoci/arts-greenhouse" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-underline" style="font-size: 0.85rem;">
+                        Arts Greenhouse
                     </a>
-                </small>
-            </p>
+                    </div>
+                </div>
 
+                <div class="text-center" style="width: 120px;">
+                    <img src="{{ '/assets/img/TSL_Witness_logo.jpg' | relative_url }}" alt="Witness Logo" class="img-fluid mb-2" style="width: 120px; height: 120px; object-fit: cover;">
+                    <div>
+                    <a href="https://witness-stories.org/" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-underline" style="font-size: 0.85rem;">
+                        Witness
+                    </a>
+                    </div>
+                </div>
+
+                <div class="text-center" style="width: 120px;">
+                    <img src="{{ '/assets/img/TSL_CSJ_logo_real.png' | relative_url }}" alt="Casa San Jose" class="img-fluid mb-2" style="width: 120px; height: 120px; object-fit: cover;">
+                    <div>
+                    <a href="https://casasanjose.org/en/" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-underline" style="font-size: 0.85rem;">
+                        Casa San Jose
+                    </a>
+                    </div>
+                </div>
+            </div>
         </div>
 
+      <!-- Right: Supported by -->
+      <div class="col-md-6 ps-md-5">
+        <h3 class="h6 mb-3" style="font-weight: 700;">Supported by</h3>
+        <p class="mb-3" style="font-size: 1rem; line-height: 1.4;">
+          The REPAIR Initiative of the Center for the Arts in Society (CAS)
+        </p>
+        <p class="mb-3" style="font-size: 1rem; line-height: 1.4;">
+          Dietrich College of Humanities and Social Sciences
+        </p>
+        <p class="mb-0" style="font-size: 1rem; line-height: 1.4;">
+          Carnegie Mellon University
+        </p>
+      </div>
     </div>
 
-    <div class="col-md-12 text-center pt-3 pb-1">
-        <p class="text-white">Last updated {{ site.time | date: '%Y' }}</p>
+    <!-- Row 3: Consent & Creative Commons Statement -->
+    <div class="pb-4 mb-4 border-bottom border-white">
+      <p class="mb-0" style="font-size: 0.95rem; font-style: italic; line-height: 1.5;">
+        All stories and artworks are shared with the creators’ informed, ongoing consent. Individual contributors retain ownership of their works; educational StoryKits are shared under a Creative Commons (CC BY-NC-SA 4.0) license for non-commercial educational use.
+      </p>
     </div>
 
+    <!-- Row 4: Bottom Legal Links -->
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 gap-md-4 pt-1" style="font-size: 1.1rem; font-weight: 700;">
+      <a href="{{ '/terms.html' | relative_url }}" class="text-white text-decoration-none">Terms of Use</a>
+      <span aria-hidden="true">|</span>
+      <a href="{{ '/ethics.html' | relative_url }}" class="text-white text-decoration-none">Ethics &amp; Data Privacy</a>
+      <span aria-hidden="true">|</span>
+      <a href="{{ '/contact.html' | relative_url }}" class="text-white text-decoration-none">Request Content Update or Removal</a>
+    </div>
+
+  </div>
 </footer>

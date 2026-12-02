@@ -1,0 +1,54 @@
+---
+# Custom item layout for written works
+layout: default
+---
+{%- assign display_author = page.author | default: page.artist | default: page.creator | strip -%}
+{%- assign display_date = page.Date | default: page.date | strip -%}
+
+<div class="container py-5" style="font-family: 'DM Sans', sans-serif; color: #3f434a; max-width: 900px;">
+
+  <!-- Centered Header: Author (if not anonymous), Title, Date -->
+  <header class="text-center mb-5">
+    {% assign author_lower = display_author | downcase %}
+    {% if display_author != "" and author_lower != "anonymous" %}
+    <div style="font-size: 1rem; margin-bottom: 0.35rem;">
+      {{ display_author }}{% if page.translator and page.translator != "" %} (trans. {{ page.translator }}){% endif %}
+    </div>
+    {% endif %}
+
+    {% if page.title %}
+    <h1 style="font-size: 2.25rem; font-weight: 400; margin-bottom: 0.35rem; color: #3f434a;">
+      {{ page.title }}
+    </h1>
+    {% endif %}
+
+    {% if display_date != "" %}
+    <div style="font-size: 0.95rem; color: #555960;">
+      {{ display_date }}
+    </div>
+    {% endif %}
+  </header>
+
+  <!-- PDF Download Link -->
+  {% if page.filename and page.filename != "" %}
+  {%- assign pdf_path = page.filename -%}
+  {%- unless pdf_path contains "/" or pdf_path contains "://" -%}
+    {%- assign pdf_path = "/objects/" | append: pdf_path -%}
+  {%- endunless -%}
+  <p class="mb-4" style="font-size: 0.95rem;">
+    <a href="{{ pdf_path | relative_url }}" download style="color: #3f434a; text-decoration: underline;">
+      Click here to download the piece as a PDF.
+    </a>
+  </p>
+  {% endif %}
+  
+  <!-- Full Written Piece Content from _includes/texts/<objectid>.md -->
+    <article style="font-size: 1.05rem; line-height: 1.75; color: #2f3338;">
+    {% capture text_include_path %}texts/{{ page.objectid }}.md{% endcapture %}
+    {% capture raw_text %}{% include {{ text_include_path }} %}{% endcapture %}
+    {{ raw_text | markdownify }}
+    </article>
+
+
+
+</div>

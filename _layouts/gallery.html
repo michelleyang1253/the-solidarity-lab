@@ -1,0 +1,48 @@
+---
+# collection "Gallery" page
+layout: page
+---
+<!-- Renders the Gallery 4/8 header & intro directly from your .md file -->
+{{ content }}
+
+{%- assign items = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
+
+<div class="tsl-gallery-grid" style="font-family: 'DM Sans', sans-serif; padding: 1rem 6rem 5rem; background-color: #ffffff; color: #000000;">
+  <div class="row mx-0" style="--bs-gutter-x: 4.5rem; --bs-gutter-y: 3.5rem;">
+    {% for item in items %}
+    {%- assign thumb_src = item.image_thumb | default: item.image_small | default: item.filename -%}
+    {%- assign display_creator = item.author | default: item.artist | default: item.creator -%}
+    {%- assign display_date = item.Date | default: item.date -%}
+
+    <div class="col-12 col-md-6">
+      <a href="{{ '/gallery/' | append: item.objectid | append: '.html' | relative_url }}" class="text-decoration-none text-dark d-block">
+
+        {% if thumb_src and thumb_src != "" %}
+        <div class="mb-3" style="width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background-color: #f4f4f4;">
+          <img src="{{ thumb_src | relative_url }}" alt="{{ item.image_alt_text | default: item.title | escape }}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+        {% endif %}
+
+        <div style="font-size: 0.95rem; line-height: 1.45; text-align: left;">
+          {% if display_creator %}
+          <div style="color: #444444;">{{ display_creator }}</div>
+          {% endif %}
+
+          {% if item.title %}
+          <div style="font-style: italic; color: #000000;">{{ item.title }}</div>
+          {% endif %}
+
+          {% if item.medium %}
+          <div style="color: #444444;">{{ item.medium }}</div>
+          {% endif %}
+
+          {% if display_date %}
+          <div style="color: #444444;">{{ display_date }}</div>
+          {% endif %}
+        </div>
+
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>

@@ -2,3 +2,35 @@
     Put your custom SCSS here! 
     This allows you to override any CollectionBuilder or Bootstrap CSS without modifying the base theme files directly.
 */
+
+#browseItems {
+  --bs-gutter-x: 4.5rem;
+  --bs-gutter-y: 3.5rem;
+
+  .card {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .card-img-top,
+  img {
+    width: 100% !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0 !important;
+    display: block;
+  }
+
+  .card-body {
+    padding: 0.75rem 0 0 0 !important;
+    text-align: left !important;
+  }
+
+  // Hide "View Full Record" button if you only want image + text lines
+  .card-footer,
+  .btn {
+    display: none !important;
+  }
+}

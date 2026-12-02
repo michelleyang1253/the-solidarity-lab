@@ -1,0 +1,81 @@
+---
+# Custom item layout for visual artworks
+layout: default
+---
+{%- assign display_author = page.author | default: page.artist | default: page.creator | strip -%}
+{%- assign display_medium = page.medium | default: page.Medium | strip -%}
+{%- assign display_date = page.Date | default: page.date | strip -%}
+
+<div class="container py-5" style="font-family: 'DM Sans', sans-serif; color: #3f434a; max-width: 900px;">
+
+  <!-- Centered Header: Author, Title, Medium, Date -->
+  <header class="text-center mb-4">
+    {% assign author_lower = display_author | downcase %}
+    {% if display_author != "" and author_lower != "anonymous" %}
+    <div style="font-size: 1rem; margin-bottom: 0.35rem;">
+      {{ display_author }}
+    </div>
+    {% endif %}
+
+    {% if page.title %}
+    <h1 style="font-size: 2.25rem; font-weight: 400; margin-bottom: 0.35rem; color: #3f434a;">
+      {{ page.title }}
+    </h1>
+    {% endif %}
+
+    {% if display_medium != "" %}
+    <div style="font-size: 1rem; margin-bottom: 0.35rem; color: #3f434a;">
+      {{ display_medium }}
+    </div>
+    {% endif %}
+
+    {% if display_date != "" %}
+    <div style="font-size: 0.95rem; color: #555960;">
+      {{ display_date }}
+    </div>
+    {% endif %}
+  </header>
+
+  <!-- Optional PDF Download Link (only shows if a PDF filename is provided) -->
+  {% assign pdf_source = page.pdf_filename | default: page.filename %}
+  {% if pdf_source and pdf_source != "" %}
+    {% assign pdf_lower = pdf_source | downcase %}
+    {% if pdf_lower contains ".pdf" %}
+      {%- assign pdf_path = pdf_source -%}
+      {%- unless pdf_path contains "/" or pdf_path contains "://" -%}
+        {%- assign pdf_path = "/objects/" | append: pdf_path -%}
+      {%- endunless -%}
+      <p class="mb-4" style="font-size: 0.95rem;">
+        <a href="{{ pdf_path | relative_url }}" download style="color: #3f434a; text-decoration: underline;">
+          Click here to download the piece as a PDF.
+        </a>
+      </p>
+    {% endif %}
+  {% endif %}
+
+  <!-- Artwork Image -->
+  {% assign img_source = page.image_filename | default: page.filename %}
+  {% if img_source and img_source != "" %}
+    {%- assign img_path = img_source -%}
+    {%- unless img_path contains "/" or img_path contains "://" -%}
+      {%- assign img_path = "/objects/" | append: img_path -%}
+    {%- endunless -%}
+    <div class="text-center my-4">
+      <img src="{{ img_path | relative_url }}"
+           alt="{{ page.title | escape }}"
+           class="img-fluid"
+           style="max-width: 85%; height: auto; display: inline-block;">
+    </div>
+  {% endif %}
+
+  <!-- Description -->
+  {% if page.description and page.description != "" %}
+  <section class="mt-4" style="font-size: 1.05rem; line-height: 1.75; color: #2f3338;">
+    <h2 style="font-size: 1.75rem; font-weight: 400; margin-bottom: 0.75rem; color: #3f434a;">
+      Description
+    </h2>
+    {{ page.description | markdownify }}
+  </section>
+  {% endif %}
+
+</div>

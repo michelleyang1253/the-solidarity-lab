@@ -1,70 +1,84 @@
 <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#advancedSearchModal">
   Advanced<span class="d-none d-md-inline"> Search</span>
 </button>
-<div class="modal fade" id="advancedSearchModal" tabindex="-1">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title h4" id="advancedSearchModalLabel">Advanced Search</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <form id="advancedSearchForm">
-          <div id="searchRows">
-            <!-- Initial search rows will be inserted here -->
-          </div>
-          <div class="mt-3">
-            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="addSearchRow()">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
-                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
-                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
-              </svg>
-              Add Another Field
-            </button>
-          </div>
-        </form>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary" onclick="submitAdvancedSearch()">Search</button>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- Template for search row -->
-<template id="searchRowTemplate">
-    <div class="search-row mb-4">
-        <div class="row align-items-center">
-            <div class="col-4 col-md-2">
-                <select class="form-select form-select-sm boolean-operator" aria-label="Boolean option">
-                    <option value="AND">AND</option>
-                    <option value="OR">OR</option>
-                    <option value="NOT">NOT</option>
-                </select>
-            </div>
-            <div class="col-5 col-md-3">
-                <select class="form-select form-select-sm field-select" aria-label="Metadata Field">
-                    <option value="all">All Fields</option>
-                    <option value="title">Title</option>
-                    {% for f in site.data.config-browse %}{% assign cap-field = f.field | capitalize %}
-                    <option value="{{ f.field }}">{{ f.facet_name | default: f.display_name | default: cap-field }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-10 col-md-6">
-                <input type="text" class="form-control form-control-sm search-input" aria-label="Search term" placeholder="Enter search term">
-                <div class="date-range-inputs">
-                    <div class="date-input-group">
-                        <input type="text" class="form-control form-control-sm start-date" aria-label="Start Date" placeholder="Start Date">
-                        <span class="date-separator">to</span>
-                        <input type="text" class="form-control form-control-sm end-date" aria-label="End Date" placeholder="End Date">
-                    </div>
-                </div>
-            </div>
-            <div class="col-2 col-md-1">
-                <button type="button" class="btn btn-outline-danger btn-sm remove-row" aria-label="Remove condition"><span aria-hidden="true">&times;</span></button>
-            </div>
-        </div>
+
+<footer class="bg-black text-white mt-auto container-fluid py-5" style="font-family: 'DM Sans', sans-serif;">
+  <div class="mx-auto" style="max-width: 1140px; padding-left: 2rem; padding-right: 2rem;">
+
+    <!-- Row 1: Logo + Title & Description -->
+    <div class="row align-items-start mb-5">
+      <div class="col-md-3 mb-4 mb-md-0">
+        <img src="{{ '/assets/img/TSL_hands.jpg' | relative_url }}" alt="The Solidarity Lab logo" class="img-fluid" style="max-width: 220px;">
+      </div>
+      <div class="col-md-9">
+        <h2 class="mb-3" style="font-size: 2.25rem; font-weight: 400;">The Solidarity Lab</h2>
+        <p class="mb-3" style="font-size: 1.05rem; line-height: 1.5; max-width: 65ch;">
+          The Solidarity Lab is a public humanities and community archiving initiative documenting migration, memory, and solidarity in Western Pennsylvania.
+        </p>
+        <p class="mb-0" style="font-size: 1.05rem; font-weight: 700; font-style: italic;">
+          *Versión completa en español próximamente.*
+        </p>
+      </div>
     </div>
-</template>
+
+    <!-- Row 2: Collaborators & Supporters -->
+    <div class="row mb-5">
+      <!-- Left: In collaboration with -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h3 class="h6 mb-3" style="font-weight: 700;">In collaboration with</h3>
+        <div class="d-flex flex-wrap gap-4">
+          <div class="text-center" style="width: 120px;">
+            <a href="#" class="text-white text-decoration-underline">
+              <img src="{{ '/assets/img/arts_greenhouse.jpg' | relative_url }}" alt="Arts Greenhouse" class="img-fluid mb-2" style="width: 120px; height: 120px; object-fit: cover;">
+              <div style="font-size: 0.85rem;">Arts Greenhouse</div>
+            </a>
+          </div>
+          <div class="text-center" style="width: 120px;">
+            <a href="#" class="text-white text-decoration-underline">
+              <img src="{{ '/assets/img/witness.jpg' | relative_url }}" alt="Witness" class="img-fluid mb-2" style="width: 120px; height: 120px; object-fit: cover;">
+              <div style="font-size: 0.85rem;">Witness</div>
+            </a>
+          </div>
+          <div class="text-center" style="width: 120px;">
+            <a href="#" class="text-white text-decoration-underline">
+              <img src="{{ '/assets/img/casa_san_jose.jpg' | relative_url }}" alt="Casa San Jose" class="img-fluid mb-2" style="width: 120px; height: 120px; object-fit: cover;">
+              <div style="font-size: 0.85rem;">Casa San Jose</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Supported by -->
+      <div class="col-md-6 ps-md-5">
+        <h3 class="h6 mb-3" style="font-weight: 700;">Supported by</h3>
+        <p class="mb-3" style="font-size: 1rem; line-height: 1.4;">
+          The REPAIR Initiative of the Center for the Arts in Society (CAS)
+        </p>
+        <p class="mb-3" style="font-size: 1rem; line-height: 1.4;">
+          Dietrich College of Humanities and Social Sciences
+        </p>
+        <p class="mb-0" style="font-size: 1rem; line-height: 1.4;">
+          Carnegie Mellon University.
+        </p>
+      </div>
+    </div>
+
+    <!-- Row 3: Consent & Creative Commons Statement -->
+    <div class="pb-4 mb-4 border-bottom border-white">
+      <p class="mb-0" style="font-size: 0.95rem; font-style: italic; line-height: 1.5;">
+        All stories and artworks are shared with the creators’ informed, ongoing consent. Individual contributors retain ownership of their works; educational StoryKits are shared under a Creative Commons (CC BY-NC-SA 4.0) license for non-commercial educational use.
+      </p>
+    </div>
+
+    <!-- Row 4: Bottom Legal Links -->
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 gap-md-4 pt-1" style="font-size: 1.1rem; font-weight: 700;">
+      <a href="{{ '/terms.html' | relative_url }}" class="text-white text-decoration-none">Terms of Use</a>
+      <span aria-hidden="true">|</span>
+      <a href="{{ '/ethics.html' | relative_url }}" class="text-white text-decoration-none">Ethics &amp; Data Privacy</a>
+      <span aria-hidden="true">|</span>
+      <a href="{{ '/removal.html' | relative_url }}" class="text-white text-decoration-none">Request Content Update or Removal</a>
+    </div>
+
+  </div>
+</footer>

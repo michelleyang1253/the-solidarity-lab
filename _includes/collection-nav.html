@@ -9,43 +9,50 @@
     The color theme options can be set in "theme.yml"
 
 {%- endcomment -%}
-<nav class="navbar navbar-expand-lg {{ site.data.theme.navbar-background | default: 'bg-black' }}" data-bs-theme="{{ site.data.theme.navbar-color | default: 'dark' }}">
-    <div class="container">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#page-nav" aria-controls="page-nav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+ 
 
-        {% if site.organization-logo-nav %}<span class="d-lg-none text-end">
-            <a href="{{ site.organization-link }}">
-                <img class="img-fluid" id="mobile-nav-image" src="{{ site.organization-logo-nav | relative_url }}" title="{{ site.organization-name }}" alt="{{ site.organization-name | escape }} home" >
-            </a>
-        </span>{% endif %}
-        
-        <div class="collapse navbar-collapse" id="page-nav">
-            <ul class="navbar-nav me-auto">
-                {%- assign navItems = site.data.config-nav | where_exp: 'item', 'item.display_name and item.dropdown_parent == nil' -%} 
-                {% for nav in navItems %}
-                {% if nav.stub %}
-                <li class="nav-item">
-                    <a class="nav-link{% if page.url == nav.stub %} active{% endif %}" {% if page.url == nav.stub %}aria-current="page" {% endif %}href="{{ nav.stub | relative_url }}">{{ nav.display_name }}</a>
-                </li>
-                {%- else -%}
-                <li class="nav-item dropdown">
-                    {% assign navChildren = site.data.config-nav | where_exp: 'item', 'item.dropdown_parent == nav.display_name' %}
-                    {%- assign childStubs = navChildren | map: 'stub' -%}
-                    <a class="nav-link  dropdown-toggle{% if childStubs contains page.url %} active{% endif %}" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">{{ nav.display_name }}</a>
-                    <div class="dropdown-menu">
-                        {% for c in navChildren %}
-                        <a class="dropdown-item {% if page.url == c.stub %}active{% endif %}" {% if page.url == c.stub %}aria-current="page" {% endif %}href="{{ c.stub | relative_url }}">{{ c.display_name }}</a>
-                        {% endfor %}
-                    </div>
-                </li>
-                {% endif %}
-                {%- endfor -%}
-            </ul>
-            
-            {% include nav-search-lunr.html %}
-            
-        </div>
+<div class="sticky-top" style="position: sticky !important; top: 0 !important; z-index: 1030 !important;">
+  <div class="tsl-banner py-3" style="background-color: #34267d !important;">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <a class="d-flex align-items-center text-white text-decoration-none" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/img/TSL_banner_photo.jpg' | relative_url }}" alt="TSL Logo" class="tsl-logo-mark me-3" style="width: 250px; height: 100px; object-fit: cover;">
+      </a>
+
+      <nav class="ms-auto" aria-label="Primary banner navigation">
+        <ul class="nav flex-wrap align-items-center gap-5">
+          {%- assign navItems = site.data.config-nav | where_exp: 'item', 'item.display_name and item.dropdown_parent == nil' -%}
+          {% for nav in navItems %}
+            {% if nav.stub %}
+              <li class="nav-item">
+                <a class="nav-link text-white text-decoration-none fw-normal px-1{% if page.url == nav.stub %} active{% endif %}" style="font-family: 'DM Sans', sans-serif !important; text-decoration: none !important; font-weight: 400 !important;" {% if page.url == nav.stub %}aria-current="page"{% endif %} href="{{ nav.stub | relative_url }}">{{ nav.display_name }}</a>
+              </li>
+            {%- else -%}
+              <li class="nav-item dropdown">
+                {% assign navChildren = site.data.config-nav | where_exp: 'item', 'item.dropdown_parent == nav.display_name' %}
+                {%- assign childStubs = navChildren | map: 'stub' -%}
+                <a class="nav-link dropdown-toggle text-white text-decoration-none fw-normal px-1{% if childStubs contains page.url %} active{% endif %}" style="font-family: 'DM Sans', sans-serif !important; text-decoration: none !important; font-weight: 400 !important;" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">{{ nav.display_name }}</a>
+                <ul class="dropdown-menu">
+                  {% for c in navChildren %}
+                    <li><a class="dropdown-item text-decoration-none fw-normal{% if page.url == c.stub %} active{% endif %}" style="font-family: 'DM Sans', sans-serif; text-decoration: none !important; font-weight: 400 !important;" href="{{ c.stub | relative_url }}">{{ c.display_name }}</a></li>
+                  {% endfor %}
+                </ul>
+              </li>
+            {% endif %}
+          {%- endfor -%}
+        </ul>
+      </nav>
     </div>
-</nav>
+  </div>
+
+  <nav class="navbar navbar-expand-lg {{ site.data.theme.navbar-background | default: 'bg-black' }}" data-bs-theme="{{ site.data.theme.navbar-color | default: 'dark' }}" style="background-color: #ab5abf !important;">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#page-nav" aria-controls="page-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="page-nav">
+        {% include nav-search-lunr.html %}
+      </div>
+    </div>
+  </nav>
+</div>
