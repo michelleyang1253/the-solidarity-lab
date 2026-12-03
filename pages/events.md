@@ -28,7 +28,7 @@ permalink: /events.html
 
   <div class="row align-items-start mx-0 mb-5">
     <div class="col-md-4 px-0 pe-md-5 mb-4 mb-md-0">
-      <img src="{{ '/assets/img/TSL_hands.jpg' | relative_url }}"
+      <img src="{{ '/assets/img/TSL_Launch_party_thumb.png' | relative_url }}"
            alt="TSL Branding Image"
            class="img-fluid"
            style="display: block; width: 100%; height: 220px; object-fit: cover;">
@@ -39,9 +39,9 @@ permalink: /events.html
       </h3>
       <div style="font-size: 0.95rem; color: #4a4e54;">December 3, 2026</div>
       <div style="font-size: 0.95rem; color: #4a4e54;">6:00 PM–8:00 PM, Doors at 5:30 PM</div>
-      <div style="font-size: 0.95rem; color: #4a4e54;">Casa San José, 2116 Broadway Avenue</div>
+      <div style="font-size: 0.95rem; color: #4a4e54;">Casa San José, 1604 Broadway Avenue</div>
       <p class="mt-1 mb-2" style="font-size: 0.95rem; color: #4a4e54;">
-        One-two sentence description of event
+        Join The Solidarity Lab, Arts Greenhouse, Witness, Casa San José, and CMU’s Center for the Arts in Society (CAS) for an evening celebrating community-centered storytelling, live theater, collaborative art, and the launch of our inaugural digital archive and StoryKit 1. Guests can experience a solo performance of NO ME OLVIDEN! by Sofia Ines Garcia and a dramatic reading of "G. or the form of Exile" by Israel Centeno alongside tours of the new building, hands-on making-stations, and mural displays. Food bt Chicken Latino and Community Cooks. Music by Geña y Peña.
       </p>
     </div>
   </div>
@@ -65,8 +65,8 @@ permalink: /events.html
       <div style="font-size: 0.95rem; color: #4a4e54;">11:00 AM–5:00 PM</div>
       <div style="font-size: 0.95rem; color: #4a4e54;">Casa San José, 2116 Broadway Avenue</div>
       <p class="mt-1 mb-0" style="font-size: 0.95rem; color: #4a4e54;">
-        Youth from Casa San José and Dietrich College students from Carnegie Mellon University painted murals exploring themes of resilience and more.
-      </p>
+          On November 14, 2026, youth from Casa San José, artists from Arts Greenhouse, and students from Carnegie Mellon University’s Dietrich College gathered for a collaborative Mural Day Paint Day. Working side by side from initial sketches to final brushstrokes, participants translated local oral histories on migration and resilience into large-scale community comics murals celebrating collective survival and dignity.
+       </p>
     </div>
   </div>
 
